@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scaling-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: scaling-app
+  template:
+    metadata:
+      labels:
+        app: scaling-app
+    spec:
+      containers:
+      - name: app
+        image: app:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: DATABASE_URL_MONO
+          value: "postgresql://postgres:password123@postgres-mono:5432/experiment_db"
+        - name: DATABASE_URL_SHARD_0
+          value: "postgresql://postgres:password123@postgres-shard-0:5432/experiment_db"
+        - name: DATABASE_URL_SHARD_1
+          value: "postgresql://postgres:password123@postgres-shard-1:5432/experiment_db"
